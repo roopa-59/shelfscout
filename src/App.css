@@ -11,7 +11,7 @@
 
 .app h1 {
   margin-bottom: 12px;
-  color: var(--forest);
+  color: var(--primary);
   font-family: var(--heading);
   font-size: 48px;
 }

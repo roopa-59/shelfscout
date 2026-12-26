@@ -5,9 +5,18 @@
   --forest: #263B35;
   --terracotta: #B77A54;
   --charcoal: #272727;
+  --primary-hover: #21322d;
+  --accent-hover: #986444;
+  --focus-ring: #263B35;
 
   --bg: var(--ivory);
+  --surface: #FFFFFF;
+  --surface-secondary: var(--sand);
   --text: var(--charcoal);
+  --text-muted: #6B7280;
+  --primary: var(--forest);
+  --accent: var(--terracotta);
+  --border: var(--sand);
   --heading: 'Nunito', sans-serif;
 
   font-family: 'Lato', sans-serif;
@@ -70,6 +79,8 @@ body {
   font-size: 16px;
   font-weight: 400;
   line-height: 1.6;
+  background-color: var(--bg);
+  color: var(--text);
 }
 
 .small-text {
