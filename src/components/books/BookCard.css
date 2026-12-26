@@ -1,0 +1,67 @@
+.book-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  width: 100%;
+  max-width: 250px;
+  min-width: 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.book-card .book-cover {
+  margin: 0 auto 16px;
+  max-width: 100%;
+}
+
+.book-title {
+  font-family: var(--heading);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0 0 8px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.book-author {
+  font-family: 'Lato', sans-serif;
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0 0 6px;
+  line-height: 1.5;
+}
+
+.book-year {
+  font-family: 'Lato', sans-serif;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0 0 12px;
+}
+
+.favourite-btn {
+  flex-shrink: 0;
+  background-color: transparent;
+  color: var(--accent);
+  border: none;
+  padding: 4px 8px;
+  font-size: 26px;
+  cursor: pointer;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.favourite-btn:hover {
+  color: var(--accent-hover);
+  transform: scale(1.1);
+}
+
+.favourite-btn:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
