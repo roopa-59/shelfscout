@@ -1,0 +1,23 @@
+.error-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 16px clamp(12px, 3vw, 20px);
+  margin: 16px auto;
+  border: 1px solid #E5B8B8;
+  border-radius: 8px;
+  background-color: #FDF0F0;
+  text-align: center;
+}
+
+.error-message p {
+  font-family: 'Lato', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: #9B3333;
+  line-height: 1.5;
+  margin: 0;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}

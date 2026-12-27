@@ -9,6 +9,7 @@
   padding: 0;
 }
 
+
 .app h1 {
   color: var(--primary);
   font-family: var(--heading);
@@ -59,6 +60,7 @@
 .hero {
   text-align: center;
   padding: 80px 20px;
+  flex: 1;
 }
 
 .hero h1 {
