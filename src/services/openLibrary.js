@@ -1,0 +1,17 @@
+export async function searchBooks(query, searchType = "title") {
+  const url = `https://openlibrary.org/search.json?${searchType}=${encodeURIComponent(query)}&limit=20&page=1`;
+
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    if (response.status === 503) {
+      throw new Error("Open Library is temporarily unavailable. Please try again.");
+    }
+
+    throw new Error(`Failed to fetch books: ${response.status}`);
+  }
+
+  const data = await response.json();
+
+  return data;
+}

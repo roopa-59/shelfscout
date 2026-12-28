@@ -5,6 +5,9 @@ function SearchBar({ searchTerm, onSearchChange, onSubmit }) {
     event.preventDefault();
     onSubmit();
   }
+  function handleChange(event){
+    onSearchChange(event.target.value);
+  }
 
   return (
     <form className="search-form" onSubmit={handleSubmit}>
@@ -14,7 +17,7 @@ function SearchBar({ searchTerm, onSearchChange, onSubmit }) {
         aria-label="Search books, authors, or subjects"
         type="text"
         value={searchTerm}
-        onChange={onSearchChange}
+        onChange={handleChange}
       />
 
       <button className="search-button" type="submit">
