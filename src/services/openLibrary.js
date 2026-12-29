@@ -15,3 +15,20 @@ export async function searchBooks(query, searchType = "title") {
 
   return data;
 }
+
+export async function searchAuthors(query) {
+  const url = `https://openlibrary.org/search/authors.json?q=${encodeURIComponent(query)}`;
+
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    if (response.status === 503) {
+      throw new Error("Open Library is temporarily unavailable. Please try again.");
+    }
+
+    throw new Error(`Failed to fetch popular authors: ${response.status}`);
+  }
+
+  const data = await response.json();
+  return data;
+}
