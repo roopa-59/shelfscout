@@ -1,0 +1,131 @@
+.book-details-page {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  box-sizing: border-box;
+}
+
+/* Layout */
+
+.book-details-container {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+
+.book-details-cover {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.book-details-info {
+  min-width: 0;
+  font-family: "Lato", sans-serif;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+/* Title */
+
+.book-details-title {
+  font-family: var(--heading);
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.3;
+  margin: 0 0 32px;
+  overflow-wrap: anywhere;
+}
+
+/* Description */
+
+.book-details-description {
+  font-family: "Lato", sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text);
+  margin: 0 0 36px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* Cover */
+
+.book-details-cover img {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Fallback */
+
+.book-details-fallback {
+  font-family: "Lato", sans-serif;
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Loading */
+
+.book-details-loading {
+  text-align: center;
+  font-family: "Lato", sans-serif;
+  font-size: 18px;
+  color: var(--text-muted);
+  padding: 80px 20px;
+}
+
+/* Error */
+
+.book-details-error {
+  text-align: center;
+  font-family: "Lato", sans-serif;
+  font-size: 16px;
+  color: #b42318;
+  padding: 24px;
+  margin: 40px auto;
+  background-color: #fff1f0;
+  border: 1px solid #f5c2c0;
+  border-radius: 10px;
+  max-width: 600px;
+  overflow-wrap: anywhere;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .book-details-page {
+    padding: 32px 20px;
+  }
+
+  .book-details-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .book-details-cover {
+    justify-content: center;
+  }
+
+  .book-details-title {
+    font-size: 30px;
+    margin-bottom: 24px;
+  }
+
+  .book-details-description {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+}

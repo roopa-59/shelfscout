@@ -2,15 +2,16 @@ import BookCard from "./BookCard";
 import "./BookGrid.css";
 
 function BookGrid({ books, onToggleFavourite }) {
-  if (!books || books.length === 0) {
-    return <p>No Books Found</p>;
-  }
+  // if (!books || books.length === 0) {
+  //   return <p>No Books Found</p>;
+  // }
 
   return (
     <div className="book-grid">
       {books.map((book) => {
         return (
           <BookCard
+            workId = {book.key}
             key={book.key}
             coverId={book.cover_i}
             title={book.title}

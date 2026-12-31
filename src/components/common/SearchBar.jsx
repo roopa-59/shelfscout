@@ -1,9 +1,8 @@
 import "./SearchBar.css";
 
-function SearchBar({ searchTerm, onSearchChange, onSubmit }) {
+function SearchBar({ searchTerm, onSearchChange}) {
   function handleSubmit(event) {
     event.preventDefault();
-    onSubmit();
   }
   function handleChange(event){
     onSearchChange(event.target.value);
