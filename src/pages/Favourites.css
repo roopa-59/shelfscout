@@ -1,8 +1,10 @@
+
 .favourites-page {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
   padding: 40px 24px;
+  box-sizing: border-box;
 }
 
 .favourites-page h1 {
@@ -10,14 +12,14 @@
   font-size: 36px;
   font-weight: 800;
   color: var(--primary);
-  margin-bottom: 12px;
+  margin: 0 0 12px;
 }
 
 .favourites-page > p {
   font-size: 16px;
   color: var(--text-muted);
   line-height: 1.6;
-  margin-bottom: 36px;
+  margin: 0 0 36px;
 }
 
 .favourites-section h2 {
@@ -25,12 +27,27 @@
   font-size: 24px;
   font-weight: 700;
   color: var(--primary);
-  margin-bottom: 24px;
+  margin: 0 0 24px;
 }
 
-.favourites-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 24px;
-  width: 100%;
+/* Tablet and Mobile */
+
+@media (max-width: 768px) {
+  .favourites-page {
+    padding: 32px 20px;
+  }
+
+  .favourites-page h1 {
+    font-size: 30px;
+  }
+
+  .favourites-section h2 {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 360px) {
+  .favourites-page {
+    padding: 24px 12px;
+  }
 }

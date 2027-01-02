@@ -1,3 +1,4 @@
+
 .footer {
   display: flex;
   flex-direction: column;
@@ -6,12 +7,9 @@
   width: 100%;
   padding: 12px 16px;
   position: static;
-  bottom: 0;
-  left: 0;
   background-color: var(--forest);
   color: var(--ivory);
   gap: 4px;
-  z-index: 100;
 }
 
 .footer h2 {

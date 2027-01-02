@@ -1,0 +1,36 @@
+
+.my-library-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  box-sizing: border-box;
+}
+
+.my-library-page h1 {
+  font-family: var(--heading);
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 0 0 12px;
+}
+
+@media (max-width: 768px) {
+  .my-library-page {
+    padding: 32px 20px;
+  }
+
+  .my-library-page h1 {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 360px) {
+  .my-library-page {
+    padding: 24px 12px;
+  }
+
+  .my-library-page h1 {
+    font-size: 26px;
+  }
+}

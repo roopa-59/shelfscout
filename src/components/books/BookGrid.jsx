@@ -1,24 +1,40 @@
+
 import BookCard from "./BookCard";
 import "./BookGrid.css";
 
-function BookGrid({ books, onToggleFavourite }) {
-  // if (!books || books.length === 0) {
-  //   return <p>No Books Found</p>;
-  // }
-
+function BookGrid({
+  books,
+  onToggleFavourite,
+  favourites = [],
+  library = [],
+  onAddToLibrary,
+  onRemoveFromLibrary
+}) {
   return (
     <div className="book-grid">
       {books.map((book) => {
+        const isFavourite = favourites.some(
+          (fav) => fav.key === book.key
+        );
+
+        const isInLibrary = library.some(
+          (item) => item.key === book.key
+        );
+
         return (
           <BookCard
-            workId = {book.key}
+            book={book}
+            workId={book.key}
             key={book.key}
             coverId={book.cover_i}
             title={book.title}
             author={book.author_name?.[0] || "Unknown Author"}
             firstPublishYear={book.first_publish_year}
-            isFavourite={book.isFavourite ?? false}
+            isFavourite={isFavourite}
             onToggleFavourite={onToggleFavourite}
+            isInLibrary={isInLibrary}
+            onAddToLibrary={onAddToLibrary}
+            onRemoveFromLibrary={onRemoveFromLibrary}
           />
         );
       })}

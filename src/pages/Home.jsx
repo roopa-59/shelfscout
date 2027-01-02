@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+
+import { useState, useEffect, useContext } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { searchBooks, searchAuthors } from "../services/openLibrary";
@@ -9,6 +10,7 @@ import ErrorMessage from "../components/common/ErrorMessage";
 import EmptyState from "../components/common/EmptyState";
 
 import "./Home.css";
+import { BookContext } from "../context/BookContext";
 
 function Home() {
   const navigate = useNavigate();
@@ -51,6 +53,39 @@ function Home() {
     "Paulo Coelho",
     "R.K. Narayan",
   ];
+
+  const {
+    favourites,
+    setFavourites,
+    library,
+    setLibrary
+  } = useContext(BookContext);
+
+  // Favourite functionality
+  function toggleFavourite(book) {
+    const isAlreadyFavourite = favourites.some(
+      (item) => item.key === book.key
+    );
+
+    if (isAlreadyFavourite) {
+      setFavourites(
+        favourites.filter((item) => item.key !== book.key)
+      );
+    } else {
+      setFavourites([...favourites, book]);
+    }
+  }
+
+  // Add to My Library functionality
+  function addToLibrary(book) {
+    const isAlreadyInLibrary = library.some(
+      (item) => item.key === book.key
+    );
+
+    if (!isAlreadyInLibrary) {
+      setLibrary([...library, book]);
+    }
+  }
 
   // Featured books
   useEffect(() => {
@@ -137,7 +172,13 @@ function Home() {
         ) : error ? (
           <ErrorMessage message={error} />
         ) : (
-          <BookGrid books={featuredBooks} />
+          <BookGrid
+            books={featuredBooks}
+            favourites={favourites}
+            onToggleFavourite={toggleFavourite}
+            library={library}
+            onAddToLibrary={addToLibrary}
+          />
         )}
       </section>
 
@@ -204,7 +245,13 @@ function Home() {
         ) : recentError ? (
           <ErrorMessage message={recentError} />
         ) : (
-          <BookGrid books={recentBooks} />
+          <BookGrid
+            books={recentBooks}
+            favourites={favourites}
+            onToggleFavourite={toggleFavourite}
+            library={library}
+            onAddToLibrary={addToLibrary}
+          />
         )}
       </section>
 

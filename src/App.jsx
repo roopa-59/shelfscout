@@ -9,6 +9,7 @@ import { Route, Routes } from "react-router-dom";
 import Home from "./pages/Home";
 import BookDetails from "./pages/BookDetails";
 import Favourites from "./pages/Favourites";
+import MyLibrary from "./pages/MyLibrary";
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
         <Route path="/explore" element ={<Explore />} />
         <Route path="/books/:workId" element={<BookDetails />}/>
         <Route path="/favourites" element={<Favourites/>} />
+        <Route path="/my-library" element={<MyLibrary />} />
       </Routes>
 
       <Footer />

@@ -1,3 +1,4 @@
+
 import { Link } from "react-router-dom";
 
 function Navbar() {
@@ -12,7 +13,6 @@ function Navbar() {
         <Link to="/explore">Explore</Link>
         <Link to="/my-library">My Library</Link>
         <Link to="/favourites">Favourites</Link>
-        <Link to="/dashboard">Dashboard</Link>
       </div>
     </nav>
   );
